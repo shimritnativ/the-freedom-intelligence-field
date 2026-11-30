@@ -3025,7 +3025,11 @@
   }
   .footer-links {
     display: flex;
-    gap: 24px;
+    /* Ten links now, not six. Without wrapping they ran 253px off the
+       side of a phone. */
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 14px 24px;
   }
   .footer-links a {
     font-size: 13px;
@@ -4241,15 +4245,15 @@
       <div class="eyebrow reveal reveal-up" style="margin-bottom: 18px;">Real Members. Real Words.</div>
       <div class="gold-divider reveal"></div>
       <h2 class="h-section reveal reveal-up reveal-delay-1">What's happening in <span class="shimmer">The Field</span> right now.</h2>
-      <p class="lead reveal reveal-up reveal-delay-2" style="margin: 0 auto;">Unedited messages from members in their first days inside the experience. Names withheld for privacy.</p>
+      <p class="lead reveal reveal-up reveal-delay-2" style="margin: 0 auto;">Unedited messages from members in their first days inside the experience. Shared with their permission.</p>
     </div>
 
     <div class="testimonials-grid">
       <article class="testimonial lift reveal reveal-up reveal-delay-1">
         <p class="testimonial-body">I just finished Day 1. <strong>It feels soooo good. I am already loving this AI of ours.</strong> It is been an amazing session.</p>
         <div class="testimonial-meta">
-          <div class="testimonial-avatar">M</div>
-          <p class="testimonial-author">Member, Day 1 of the Power Reset</p>
+          <div class="testimonial-avatar">G</div>
+          <p class="testimonial-author">Grace T., Day 1 of the Power Reset</p>
         </div>
       </article>
 
@@ -4265,7 +4269,7 @@
         <p class="testimonial-body">I'm following the 72 Hours Power Reset: <strong>it's so powerful.</strong> As a boomer, I could never imagine to have such a <strong>deep, intimate, sincere, powerful</strong> and practice relation with AI. I'm following the path and <strong>I feel my energy renewed, I feel more alive.</strong> And that's fantastic.</p>
         <div class="testimonial-meta">
           <div class="testimonial-avatar">M</div>
-          <p class="testimonial-author">Member, mid-Reset reflection</p>
+          <p class="testimonial-author">Marie C., mid-Reset reflection</p>
         </div>
       </article>
 
@@ -4363,7 +4367,7 @@
           <li class="pricing-feature"><span class="pricing-feature-icon">✓</span> Export your conversations forever</li>
           <li class="pricing-feature"><span class="pricing-feature-icon">✓</span> Available in any language</li>
         </ul>
-        <a href="https://www.thefieldai.app/try" class="pricing-cta pricing-cta-light">Start the Reset →</a>
+        <a href="https://masteryourpath.thrivecart.com/the-power-reset/" class="pricing-cta pricing-cta-light">Start the Reset →</a>
       </article>
 
       <!-- Card 2: Unlimited Monthly (Founding) -->
@@ -4570,6 +4574,13 @@
       <div class="footer-links">
         <a href="https://thefieldai.app/">Launch app</a>
         <a href="https://www.shimritnativ.com/">Master Your Path</a>
+        <!-- The four Master Your Path pages the brand site wants connected to
+             The Field. Before this, hello linked only to the shimritnativ.com
+             home page, so the two sites were joined by a single thread. -->
+        <a href="https://www.shimritnativ.com/about-shimrit">Meet Shimrit</a>
+        <a href="https://www.shimritnativ.com/our-programs">Our Programs</a>
+        <a href="https://www.shimritnativ.com/free-resources">Free Resources</a>
+        <a href="https://www.shimritnativ.com/skilloffreedom">The Skill of Freedom</a>
         <a href="mailto:support@masteryourpath.org">Contact</a>
         <a href="https://thefieldai.app/terms" target="_blank" rel="noopener">Terms</a>
         <a href="https://thefieldai.app/privacy" target="_blank" rel="noopener">Privacy</a>
