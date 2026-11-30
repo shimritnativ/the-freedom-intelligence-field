@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Only the pages that should actually rank. That is one page today:
+  the marketing site at hello.thefieldai.app.
+
+  Deliberately absent: /try and the app sign-in screen, both noindex;
+  /admin, the member API, and the legal pages, which live on the app
+  host and do not need to rank.
+
+  If the main page moves to thefieldai.app later, this file and the
+  canonical tag in the-field-website.html both have to move with it.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url>
+    <loc>https://hello.thefieldai.app/</loc>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+</urlset>

@@ -1,0 +1,19 @@
+# Served on every host this project answers on: hello.thefieldai.app
+# (the marketing page) and thefieldai.app (the member app).
+#
+# Nothing is blocked here on purpose. The pages that should stay out of
+# Google carry a noindex meta tag instead: /try and the app's sign-in
+# screen. Blocking them here as well would be the classic mistake, since
+# a page Google cannot crawl is a page where it never sees the noindex,
+# and anything already in the index can sit there for good.
+
+User-agent: *
+Allow: /
+
+# Admin and the member API have nothing to offer a search engine and
+# answer only to a signed-in session anyway. Listed to save crawl budget,
+# not as a security measure: neither is protected by this file.
+Disallow: /admin
+Disallow: /api/
+
+Sitemap: https://hello.thefieldai.app/sitemap.xml
