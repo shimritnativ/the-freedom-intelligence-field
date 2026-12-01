@@ -843,9 +843,17 @@
   /* The point of this column is its length, so it is cut off mid-flow
      and faded rather than tidily ended. The fade colour has to match the
      card, not the section behind it. */
+  /* Side by side, the row is as tall as the Field card, and a fixed
+     max-height here left dead space under the other card's verdict.
+     flex-basis 0 plus min-height 0 keeps this column out of the row's
+     intrinsic height, so the Field answer sets the height and the long
+     answer fills whatever is left and is cut exactly there. Stacked,
+     there is no sibling to set the height, so the media query below
+     puts the fixed cut back. */
   .vs-clip {
     position: relative;
-    max-height: 310px;
+    flex: 1 1 0;
+    min-height: 0;
     overflow: hidden;
   }
   .vs-clip::after {
@@ -914,7 +922,7 @@
     .vs-grid { grid-template-columns: 1fr; gap: 16px; }
     /* Stacked, the long column stops being a comparison and starts being
        a wall to scroll past, so it gets cut harder. */
-    .vs-clip { max-height: 230px; }
+    .vs-clip { flex: 0 0 auto; max-height: 230px; }
     .vs-ask-text { max-width: none; }
   }
 
@@ -4144,19 +4152,26 @@
         <article class="vs-card vs-card--field">
           <div class="vs-head">
             <span class="vs-name"><em>The</em> Field</span>
-            <span class="vs-count">45 words back</span>
+            <span class="vs-count">113 words back</span>
           </div>
+          <!-- Verbatim first reply from a real Field account, 1 December 2026,
+               to the exact question in .vs-ask above. One word removed: the
+               reply opened "What you named lands clearly, Geo." The member's
+               first name is gone and nothing else is touched, including the
+               US spelling of "recognizes". If this is ever re-run, replace the
+               whole block and the word count together. -->
           <div class="vs-body">
-            <p>Before anything else, I want the actual moment.</p>
-            <p>Not the pattern in general. The last time.</p>
-            <p>Something was going well, and then you did the thing that undid it. Take me to the minute before you did it. Where were you, and what was running?</p>
+            <p>What you named lands clearly. Things start moving, and something in the instrument pulls the brake right at the moment of momentum.</p>
+            <p>What I notice is this: the pattern isn&rsquo;t random. It tends to activate at a very specific threshold, right when things start going well, which suggests the instrument has a set point. A level it recognizes as &ldquo;safe.&rdquo; When you move past that level, the system produces friction to bring you back to familiar ground.</p>
+            <p>Before we go further into what to do about it, I want to understand the pattern more precisely.</p>
+            <p>What does the self-sabotage actually look like when it shows up? What do you do, or stop doing?</p>
           </div>
           <div class="vs-foot">
             <span class="vs-result-label">The result</span>
             <p class="vs-verdict">It doesn&rsquo;t answer you. It starts the work.</p>
             <ul class="vs-points">
               <li><span class="vs-mark">&#9679;</span>The Human Instrument&reg; method underneath every word, built over 10+ years of client work.</li>
-              <li><span class="vs-mark">&#9679;</span>Starts at the moment it actually happened to you, not at a framework.</li>
+              <li><span class="vs-mark">&#9679;</span>Names the mechanism in your own instrument, then asks one question before any advice.</li>
               <li><span class="vs-mark">&#9679;</span>Remembers what you said, and walks you out with something you keep.</li>
             </ul>
           </div>
