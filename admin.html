@@ -4432,6 +4432,19 @@
               const anthropicLabel = anthropicSource === 'anthropic_admin_api'
                 ? `Anthropic (live API): €${anthropicEur.toFixed(2)} included in Ops`
                 : `Anthropic: manual input only (admin API returned no usage)`;
+              // When Meta refuses the call, adsSpend stays 0 and both Total
+              // Costs and Real Profit read as though nothing was spent on
+              // ads. That is the most expensive kind of wrong on this page,
+              // so it is labelled instead of quietly shown as a number.
+              // adsSpendAvailable is undefined on older cached responses;
+              // only an explicit false counts as a failure.
+              const adsSpendMissing = rp.adsSpendAvailable === false;
+              const adsSubLabel = adsSpendMissing
+                ? `Ops ${fmtEurWhole(opsCents)} · <span style="color: var(--danger, #c62828); font-weight: 700;">Ads unavailable</span>`
+                : `Ops ${fmtEurWhole(opsCents)} · Ads ${fmtEurWhole(adsCents)}`;
+              const profitSubLabel = adsSpendMissing
+                ? `<span style="color: var(--danger, #c62828); font-weight: 700;">Excludes ad spend</span> · Rev ${fmtEurWhole(rpRevCents)}`
+                : `${isProfit ? '✓' : ''} ${marginPct.toFixed(1)}% margin · Rev ${fmtEurWhole(rpRevCents)}`;
               return `
                 <div class="kpi-grid kpi-grid-financial" style="grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 18px;">
                   <div class="kpi kpi-revenue clickable" onclick="goToPanel('revenue', 'panel-revenue')" style="padding: 22px;">
@@ -4449,8 +4462,8 @@
                       "Every euro spent on running The Field since launch: tools (GHL, Vercel, Anthropic, etc.) × 2-month launch period, plus WhatsApp campaigns, plus Meta ad spend on Field campaigns.",
                       "Click to manage monthly tool costs in the Launch Tracker."
                     )}</div>
-                    <div class="kpi-value" style="font-size: 32px;">${fmtEurWhole(totalCostsCents)}</div>
-                    <div class="kpi-sub">Ops ${fmtEurWhole(opsCents)} · Ads ${fmtEurWhole(adsCents)}</div>
+                    <div class="kpi-value" style="font-size: 32px;">${fmtEurWhole(totalCostsCents)}${adsSpendMissing ? '<span style="font-size: 15px; color: var(--danger, #c62828); font-weight: 700;"> +?</span>' : ''}</div>
+                    <div class="kpi-sub">${adsSubLabel}</div>
                   </div>
                   <div class="kpi clickable" style="border-left: 4px solid ${profitColor}; padding: 22px;">
                     <div class="kpi-label">Real Profit · lifetime${help(
@@ -4459,7 +4472,7 @@
                       isProfit ? "Healthy. Watch the margin trend over time." : "Costs exceed revenue. Reduce ad spend or improve conversion."
                     )}</div>
                     <div class="kpi-value" style="color: ${profitColor}; font-size: 32px;">${(rp.realProfit || 0) >= 0 ? '' : '−'}${fmtEurWhole(Math.abs(profitCents))}</div>
-                    <div class="kpi-sub" style="color: ${profitColor};">${isProfit ? '✓' : ''} ${marginPct.toFixed(1)}% margin · Rev ${fmtEurWhole(rpRevCents)}</div>
+                    <div class="kpi-sub" style="color: ${adsSpendMissing ? 'var(--danger, #c62828)' : profitColor};">${profitSubLabel}</div>
                   </div>
                 </div>
               `;
@@ -4491,7 +4504,7 @@
                   "Expired Reset members are the warmest audience for Unlimited upsell."
                 )}</div>
                 <div class="kpi-value">${fmtNum(resetTotal)}</div>
-                <div class="kpi-sub">${fmtNum(w.active_reset || 0)} active · ${fmtNum(w.expired_reset || 0)} expired</div>
+                <div class="kpi-sub">${fmtNum(w.active_reset || 0)} active · ${fmtNum(w.expired_reset || 0)} expired${Number(w.never_logged_in_reset) > 0 ? ` · ${fmtNum(w.never_logged_in_reset)} never started` : ''}</div>
               </div>
               <div class="kpi clickable" onclick="goToPanel('engagement', 'panel-unlimited-engagement')">
                 <div class="kpi-label">Unlimited Field${help(
@@ -4551,7 +4564,7 @@
             <div class="section" id="panel-funnel">
               <h2><span class="h2-eyebrow">Funnel</span>72-Hour Power Reset completion</h2>
               ${renderFunnel(c, d.completionDetails)}
-              <div class="footnote">Base = ${fmtNum(c.total_members || 0)} Power Reset members. Top-level split: Never logged in + Logged in = ${fmtNum(c.total_members || 0)}. Indented rows break down the Logged-in group further (Day 1/2/3 are cumulative subsets, "Didn't start" is the leftover). Click any row to see who's in it.</div>
+              <div class="footnote">Base = ${fmtNum(c.total_members || 0)} Power Reset members. This is deliberately a wider group than the Total Members card: it counts everyone who was entitled to the Reset and did it, including LAUNCHTEAM comps who paid nothing, whereas Total Members only counts people with a paid purchase. The two numbers are not meant to match. Top-level split: Never logged in + Logged in = ${fmtNum(c.total_members || 0)}. Indented rows break down the Logged-in group further (Day 1/2/3 are cumulative subsets, "Didn't start" is the leftover). Click any row to see who's in it.</div>
               <div style="margin-top: 14px; padding-top: 14px; border-top: 1px solid var(--border);">
                 <button class="preset-btn" onclick="runBackfill()" id="backfill-btn" style="background: var(--gold); color: var(--dark); border-color: var(--gold);">Refresh completions</button>
                 <div id="backfill-status" style="margin-top: 10px; font-size: 12px; color: var(--text-dim); font-style: italic;">Runs automatically once a day. Click any time to refresh now.</div>
@@ -6037,6 +6050,12 @@
         + Number(ops.launchWhatsApp || 0)
         + opGhlLifetimeEur;
 
+      // If Meta refused the call there are no campaigns to split, so cold
+      // and warm both read as EUR 0 spend and their ROAS comes out as a
+      // meaningless infinity. Flag those two buckets so the card can say
+      // "unknown" instead of inventing a perfect return. WhatsApp is
+      // unaffected: its spend comes from the monthly costs table.
+      const metaSpendMissing = realProfit?.adsSpendAvailable === false;
       const channelData = [
         {
           label: 'WhatsApp',
@@ -6048,12 +6067,14 @@
           label: 'Cold ads',
           sub: 'Meta · cold audience',
           spendEur: coldSpendEur,
+          spendUnknown: metaSpendMissing,
           data: attribution.cold || {},
         },
         {
           label: 'Warm ads',
           sub: 'Meta · warm audience',
           spendEur: warmSpendEur,
+          spendUnknown: metaSpendMissing,
           data: attribution.warm || {},
         },
       ];
@@ -6064,10 +6085,13 @@
         const spend = ch.spendEur;
         const netEur = revenueEur - spend;
         const roas = spend > 0 ? (revenueEur / spend) : (revenueEur > 0 ? Infinity : 0);
-        const roasStr = spend > 0 ? roas.toFixed(2) + '×' : (revenueEur > 0 ? '∞' : '0.00×');
+        const roasStr = ch.spendUnknown
+          ? 'n/a'
+          : spend > 0 ? roas.toFixed(2) + '×' : (revenueEur > 0 ? '∞' : '0.00×');
         const netColor = netEur > 0 ? 'var(--green, #4A7C3A)'
           : (netEur < 0 ? 'var(--red, #C03A2B)' : 'var(--text-mute)');
-        const roasColor = spend > 0 && roas >= 1 ? 'var(--green, #4A7C3A)'
+        const roasColor = ch.spendUnknown ? 'var(--danger, #c62828)'
+          : spend > 0 && roas >= 1 ? 'var(--green, #4A7C3A)'
           : spend > 0 ? 'var(--red, #C03A2B)'
           : 'var(--text-mute)';
         const netPill = `<span style="font-size: 11px; padding: 3px 10px; background: ${netEur >= 0 ? 'rgba(74,124,58,0.14)' : 'rgba(192,58,43,0.12)'}; color: ${netColor}; border-radius: 999px; font-weight: 700; white-space: nowrap;">${netEur >= 0 ? '+' : '−'}${fmtEurWhole(Math.abs(Math.round(netEur * 100)))} net</span>`;
@@ -6092,7 +6116,7 @@
             <div style="display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 6px;">
               <div>
                 <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mute);">Spend</div>
-                <div style="font-size: 17px; font-weight: 700; margin-top: 2px; color: var(--text); font-variant-numeric: tabular-nums;">${fmtEurWhole(Math.round(spend * 100))}</div>
+                <div style="font-size: 17px; font-weight: 700; margin-top: 2px; color: ${ch.spendUnknown ? 'var(--danger, #c62828)' : 'var(--text)'}; font-variant-numeric: tabular-nums;">${ch.spendUnknown ? 'unknown' : fmtEurWhole(Math.round(spend * 100))}</div>
               </div>
               <div>
                 <div style="font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-mute);">Revenue</div>
@@ -7168,6 +7192,17 @@
       const totalAdsSignups = Number(t.total_ads_signups ?? t.signups_attributed ?? 0);
       const spend = Number(t.spend || 0);
       const costPerAdsSignup = totalAdsSignups > 0 ? spend / totalAdsSignups : null;
+      // Meta returning nothing is not the same as Meta returning zero.
+      // When the insights calls fail (revoked token, permissions change,
+      // rate limit) every spend-derived number below collapses to 0 or a
+      // dash and the tab reads as a free, infinitely profitable channel.
+      // Dec 2026: the token was revoked and this showed EUR 0.00 spend and
+      // EUR 0.00 cost per signup for weeks. Label it, never imply zero.
+      const SPEND_DEPENDENT_CALLS = ['campaign_insights', 'daily_insights', 'campaign_list'];
+      const metaSpendMissing = (data.partial_errors || [])
+        .some((e) => SPEND_DEPENDENT_CALLS.includes(e.label));
+      const noSpend = '<span style="color: var(--danger, #c62828);">unavailable</span>';
+      const spendNote = 'Meta API did not answer. This is not zero.';
       const ctaClicksCount = Number(t.cta_clicks || 0);
       const ctaConvRate = ctaClicksCount > 0
         ? ((totalAdsSignups / ctaClicksCount) * 100).toFixed(1) + "%"
@@ -7180,8 +7215,8 @@
               "How many euros of ad spend it took to get one new paying member. Total ad spend ÷ every buyer whose UTM tags them as coming from Meta (utm_source in meta/facebook/instagram/power-reset, or utm_campaign in cold/warm).",
               "Lower is better. Compare to LTV — if cost per signup > what the customer pays back over time, ads are unprofitable."
             )}</div>
-            <div class="kpi-value">${orDash(costPerAdsSignup, cur)}</div>
-            <div class="kpi-sub">${num(totalAdsSignups)} signup${totalAdsSignups === 1 ? '' : 's'} from ads</div>
+            <div class="kpi-value">${metaSpendMissing ? noSpend : orDash(costPerAdsSignup, cur)}</div>
+            <div class="kpi-sub">${num(totalAdsSignups)} signup${totalAdsSignups === 1 ? '' : 's'} from ads${metaSpendMissing ? ' · spend unknown' : ''}</div>
           </div>
           <div class="kpi kpi--accent">
             <div class="kpi-label">ROAS${help(
@@ -7189,8 +7224,8 @@
               "How many euros of revenue you earned per euro of ad spend. Attributed revenue ÷ total spend. Above 1× = ads paying for themselves; below 1× = losing money on ads.",
               "Below 1× is normal for short windows because Unlimited LTV is recurring. Look at lifetime ROAS over time, not just last 7 days."
             )}</div>
-            <div class="kpi-value">${orDash(t.roas, (v) => v.toFixed(2) + "×")}</div>
-            <div class="kpi-sub">${cur((t.revenue_attributed_cents || 0) / 100)} attributed revenue</div>
+            <div class="kpi-value">${metaSpendMissing ? noSpend : orDash(t.roas, (v) => v.toFixed(2) + "×")}</div>
+            <div class="kpi-sub">${cur((t.revenue_attributed_cents || 0) / 100)} attributed revenue${metaSpendMissing ? ' · cannot divide by unknown spend' : ''}</div>
           </div>
           <div class="kpi kpi--accent">
             <div class="kpi-label">CTA clicks${help(
@@ -7216,8 +7251,8 @@
               "Total money paid to Meta for ads in this period. Filtered to Field campaigns only (cold + warm) — excludes any unrelated campaigns on the same ad account.",
               "Watch this vs Net Revenue at the top. Spend should grow proportional to revenue."
             )}</div>
-            <div class="kpi-value">${cur(t.spend)}</div>
-            <div class="kpi-sub">${data.range.label}</div>
+            <div class="kpi-value">${metaSpendMissing ? noSpend : cur(t.spend)}</div>
+            <div class="kpi-sub">${metaSpendMissing ? spendNote : data.range.label}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Ad clicks (LP)${help(
@@ -7225,8 +7260,8 @@
               "How many people clicked the AD and reached the landing page. This is Meta's 'Link clicks' metric — not all-clicks like profile views or reactions. CPC = Cost per Link Click.",
               "If this is high but CTA clicks are low, the LP needs work. If both are low, the ad creative needs work."
             )}</div>
-            <div class="kpi-value">${num(t.clicks)}</div>
-            <div class="kpi-sub">CPC ${cur(t.cpc)} · ad → landing</div>
+            <div class="kpi-value">${metaSpendMissing ? noSpend : num(t.clicks)}</div>
+            <div class="kpi-sub">${metaSpendMissing ? spendNote : `CPC ${cur(t.cpc)} · ad → landing`}</div>
           </div>
           <div class="kpi">
             <div class="kpi-label">Impressions${help(
@@ -7234,8 +7269,8 @@
               "How many times the ad was shown to anyone (same person counted multiple times). CTR = Click-through Rate = link clicks ÷ impressions. Industry healthy CTR is 1-3%.",
               "Low CTR means the ad isn't compelling enough. Test new creative or copy. High CTR but low conversions = wrong audience."
             )}</div>
-            <div class="kpi-value">${num(t.impressions)}</div>
-            <div class="kpi-sub">CTR ${pct(t.ctr)}</div>
+            <div class="kpi-value">${metaSpendMissing ? noSpend : num(t.impressions)}</div>
+            <div class="kpi-sub">${metaSpendMissing ? spendNote : `CTR ${pct(t.ctr)}`}</div>
           </div>
         </div>`;
 

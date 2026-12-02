@@ -181,10 +181,17 @@ export default async function handler(req, res) {
   // ---- 3. Lifetime Meta ads spend, Field campaigns only ----
   let adsSpend = 0;
   let adsCampaigns = [];
+  // Whether Meta actually answered. A failed call leaves adsSpend at 0,
+  // which is indistinguishable from "spent nothing" once it reaches the
+  // dashboard. In Dec 2026 the access token was revoked and the Overview
+  // showed Ads EUR 0 and a 93.3% margin for weeks as though it were fact.
+  // The frontend needs to know the difference, so say it explicitly.
+  let adsSpendAvailable = true;
   try {
     const accessToken = process.env.META_ADS_ACCESS_TOKEN;
     const rawAccountId = process.env.META_ADS_ACCOUNT_ID;
     if (!accessToken || !rawAccountId) {
+      adsSpendAvailable = false;
       errors.push({
         source: "meta_ads",
         message: "META_ADS_ACCESS_TOKEN or META_ADS_ACCOUNT_ID not configured.",
@@ -229,6 +236,7 @@ export default async function handler(req, res) {
       adsSpend = adsCampaigns.reduce((sum, c) => sum + c.spend, 0);
     }
   } catch (e) {
+    adsSpendAvailable = false;
     errors.push({ source: "meta_ads", message: e?.message || String(e) });
   }
 
@@ -280,6 +288,7 @@ export default async function handler(req, res) {
     netRevenue,
     opsCosts,
     adsSpend,
+    adsSpendAvailable,
     realProfit,
     resetToUnlimitedConversion,
     breakdown: {

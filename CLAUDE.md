@@ -327,7 +327,7 @@ Always verify with SELECTs before running. Also update the ThriveCart subscripti
 - Instagram: `https://www.instagram.com/shimritnativ/` (no dot)
 - YouTube: `https://www.youtube.com/@shimritnativ`
 - LinkedIn: `https://www.linkedin.com/in/shimrit-nativ/`
-- TikTok: `https://tiktok.com/shimritnativ` (no `@` prefix)
+- TikTok: `https://www.tiktok.com/@shimritnativ` (the `@` IS required; verified 2026-12-01, the no-`@` form 302s away from the profile)
 - Spotify podcast: `https://open.spotify.com/show/4pgBqwRUbGyq3a4IioAHqC?si=e0de1f6966634ad0`
 - Apple Podcasts: `https://podcasts.apple.com/br/podcast/the-human-instrument-mastery-podcast-with-shimrit-nativ/id1796883694?l=en-GB`
 
