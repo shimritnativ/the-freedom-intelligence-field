@@ -4785,8 +4785,12 @@
     "What are you no longer available for?",
     "What is the one move you will take in the next 24 hours?"
   ];
-  // Upgrade destination for Reset-tier members — the Field Unlimited offer.
-  const UNLIMITED_URL = "http://go.shimritnativ.com/the-field";
+  // Upgrade destination for Reset-tier members: the current Field page.
+  // Was http://go.shimritnativ.com/the-field (the older page) until
+  // 2026-12-07. Changing this constant moves all six "Unlock The Field"
+  // buttons at once (sidebar, expired banner, expired composer card,
+  // account panel, Day 3 completion, PDF export footer).
+  const UNLIMITED_URL = "https://go.shimritnativ.com/the-field-cff";
 
   // Entitlement tier passed in by the Kajabi page via ?tier=full|preview.
   // When present it wins over the backend tier and the review toggle — this is
