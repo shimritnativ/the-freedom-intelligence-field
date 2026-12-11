@@ -14,11 +14,11 @@
      about can stay listed indefinitely. -->
 <meta name="robots" content="noindex, follow" />
 <meta name="facebook-domain-verification" content="qnvdy6k60fvdf2tfzpsodifmfni7g9" />
-<title>The Field · Free Preview</title>
-<meta name="description" content="Feel the difference for yourself. A precision-guided AI conversation built on Shimrit Nativ's Human Instrument method. Free preview of The Field." />
+<title>The 72-Hour Power Reset · The Field</title>
+<meta name="description" content="The 72-Hour Power Reset. A 3-day guided process inside The Field, built on Shimrit Nativ's Human Instrument method, to interrupt one active pattern. €9." />
 <meta property="og:type" content="website" />
-<meta property="og:title" content="The Field · Free Preview" />
-<meta property="og:description" content="A real taste of The Field. One conversation. No fluff. Just precision." />
+<meta property="og:title" content="The 72-Hour Power Reset · The Field" />
+<meta property="og:description" content="Three days to interrupt one active pattern: the loop, reaction, decision, or state pulling you out of your power. €9." />
 <meta property="og:url" content="https://thefieldai.app/try" />
 <link rel="icon" type="image/png" href="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2161454568/settings_images/d2126ef-2bee-6f2c-8c2-d1357db52300_myp_logo.png">
 
@@ -435,6 +435,16 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
   .pre-hero-cta:active { transform: translateY(0); }
   .pre-hero-cta .arrow { display: inline-block; transition: transform 200ms ease; }
   .pre-hero-cta:hover .arrow { transform: translateY(3px); }
+  /* Reassurance line under the hero CTA, added with the Pastel
+     review on 11 Dec 2026 when the hero started selling the €9
+     Reset instead of scrolling to the free preview. */
+  .pre-hero-cta-note {
+    font-family: var(--font-sans);
+    font-size: 12px;
+    letter-spacing: 0.04em;
+    color: var(--text-inverse-mute);
+    margin: 14px 0 0;
+  }
   /* Top-positioned CTA (sits under "This is your Reset."). Extra
      bottom margin gives breathing room between the button and the
      video block below on mobile, where they were pinning together. */
@@ -2255,6 +2265,76 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     margin-top: 40px;
   }
   @media (max-width: 780px) { .steps-grid { grid-template-columns: 1fr; gap: 18px; } }
+  /* Total-value line under "Today €9", added 11 Dec 2026
+     (Pastel review, pin #7). */
+  .value-total-line {
+    font-family: var(--font-sans);
+    font-size: 14.5px;
+    font-weight: 500;
+    color: var(--text-mute);
+    margin: 0;
+  }
+  /* Testimonial row under Shimrit's bio, added 11 Dec 2026
+     (Pastel review, pin #6). */
+  .bio-testis { margin-top: 56px; }
+  .bio-testis-title {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 27px; font-weight: 500;
+    color: var(--text); text-align: center;
+    margin: 0 0 30px;
+  }
+  /* "Who this is for" + "Why 72 hours", added 11 Dec 2026
+     (Pastel review, pin #10). Two-column fit list on desktop,
+     stacked on mobile. */
+  .fit-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+  .fit-col {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 30px 28px;
+  }
+  .fit-col-title {
+    font-family: var(--font-serif); font-style: italic;
+    font-size: 23px; font-weight: 500;
+    color: var(--text); margin: 0 0 18px;
+  }
+  .fit-list { list-style: none; margin: 0; padding: 0; }
+  .fit-list li {
+    position: relative;
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+    font-size: 15.5px;
+    line-height: 1.55;
+    color: var(--text-dim);
+    margin-bottom: 13px;
+  }
+  .fit-list li:last-child { margin-bottom: 0; }
+  .fit-mark { flex: 0 0 auto; font-size: 14px; line-height: 1.7; }
+  .why-list {
+    list-style: none;
+    margin: 26px 0 0;
+    padding: 0;
+    display: inline-flex;
+    flex-direction: column;
+    gap: 10px;
+    text-align: left;
+  }
+  .why-list li {
+    font-size: 16.5px;
+    color: var(--text-dim);
+    padding-left: 18px;
+    border-left: 2px solid var(--gold-line);
+  }
+  .why-list strong { color: var(--text); font-weight: 600; }
+  @media (max-width: 720px) {
+    .fit-grid { grid-template-columns: 1fr; gap: 18px; }
+    .fit-col { padding: 24px 22px; }
+  }
   .step {
     background: var(--bg-card);
     border: 1px solid var(--border);
@@ -2903,6 +2983,16 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
   }
   @media (max-width: 640px) {
     .testimonials-grid { grid-template-columns: 1fr; }
+  }
+  /* Four-up variant for the top testimonial cluster. The 4th card
+     (Antonella) was added 11 Dec 2026 (Pastel review, pin #3) and
+     left an orphan on a second row in the 3-column default. Below
+     900px the rules above take over again (2-up, then 1-up). */
+  @media (min-width: 901px) {
+    .testimonials-grid--four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
   }
   /* ═════════════════════════════════════════════════════════════
      TESTIMONIAL WALL — replaces the image-only version 2026-07-23
@@ -3742,12 +3832,14 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     <p class="pre-hero-sub">This is your Reset.</p>
 
     <!-- CTA moved up 2026-07-23 per Geo so it sits above the fold
-         on mobile, right under the sub-headline. Still scrolls to
-         the free-preview chat (#free-preview). -->
-    <a href="#free-preview" class="pre-hero-cta pre-hero-cta--top" data-scroll-to="#free-preview">
-      Try it for free
-      <span class="arrow" aria-hidden="true">↓</span>
+         on mobile, right under the sub-headline. Since the free
+         preview was removed (Pastel review, 11 Dec 2026) it goes
+         straight to the Power Reset checkout instead of scrolling
+         to the preview chat. -->
+    <a href="https://masteryourpath.thrivecart.com/power-reset-ads?utm_source=try_lp&amp;utm_medium=cta&amp;utm_campaign=try_preview&amp;utm_content=hero_top" class="pre-hero-cta pre-hero-cta--top" target="_blank" rel="noopener">
+      Start the Reset · €9
     </a>
+    <p class="pre-hero-cta-note">€9 · Instant access · Includes bonuses</p>
 
     <!-- Small Shimrit video on the left, warm personal welcome
          quote on the right. Video autoplays muted; the corner
@@ -3780,7 +3872,7 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
         </button>
       </div>
       <blockquote class="pre-hero-quote">
-        Welcome to The Field. Give yourself the next few minutes with the pattern you keep repeating, and what staying safe there has <em>actually been costing you</em>. Choose the doorway to <em>what's possible beyond it</em>.
+        You already have the power to change. <em>Now it's time to use it.</em>
         <span class="pre-hero-quote-attr">
           Shimrit Nativ
           <span class="pre-hero-quote-role">Creator of The Field</span>
@@ -3789,9 +3881,8 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     </div>
 
     <div class="pre-hero-body">
-      <p>A guided process to interrupt one active pattern: <em>the loop, reaction, decision, or state pulling you out of your power.</em></p>
+      <p>The 72-Hour Power Reset is a 3-day guided process to interrupt one active pattern: <em>the loop, reaction, decision, or state pulling you out of your power.</em></p>
     </div>
-    <p class="pre-hero-scroll-cue">See the preview below</p>
   </div>
   <!-- Hairline divider between pre-hero and the free-preview hero.
        Marks the section change without breaking the dark canvas. -->
@@ -3850,81 +3941,14 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
      hero is now a light cream section (below), so the pre-hero
      dark → cream transition provides its own natural break. -->
 
-<!-- ═══════════════════════════════════════════════════════════════
-     HERO — free preview chat sits immediately after the pre-hero
-     banner (order changed 2026-07-23 per Geo). Ad clickers who tap
-     "Try it for free" land on the chat within one scroll instead
-     of having to pass through the pattern/VSL section first. The
-     pattern + VSL + testimonials block now lives BELOW this — it's
-     the "deepen the offer" beat after users have tasted the Field.
-     ═══════════════════════════════════════════════════════════════ -->
-<section class="hero" id="free-preview">
-  <div class="particles" id="particles" aria-hidden="true"></div>
-  <div class="hero-inner">
-    <div class="hero-copy">
-      <p class="hero-eyebrow">3-minute breakthrough</p>
-      <h1 class="hero-title">Interrupt the pattern and <em>break the loop</em> in this <em>free trial run</em> inside The Field.</h1>
-      <p class="hero-lead">
-        You'll be guided through a short four-step process. The Field will ask you questions, reflect back what you share, clarify what's actually running and open the door to what's available when you shift.
-      </p>
-      <p class="hero-lead" style="margin-top: 10px;">
-        This is a short sample and will take about three minutes.
-      </p>
-    </div>
-
-    <div class="chat-shell">
-      <div class="chat-widget" id="chat-widget">
-        <div class="cw-header">
-          <div class="cw-title-row">
-            <img class="cw-title-logo" src="https://kajabi-storefronts-production.kajabi-cdn.com/kajabi-storefronts-production/file-uploads/themes/2161454568/settings_images/d2126ef-2bee-6f2c-8c2-d1357db52300_myp_logo.png" alt="Master Your Path logo" />
-            <div class="cw-title-text">
-              <span class="cw-title-l1">Master Your Path</span>
-              <span class="cw-title-l2">Freedom Intelligence Field</span>
-            </div>
-          </div>
-          <div style="display: flex; align-items: center; gap: 10px;">
-            <div class="cw-progress" id="cw-progress" style="display: none;">
-              <div class="cw-progress-bar"><div class="cw-progress-fill" id="cw-progress-fill"></div></div>
-              <span id="cw-progress-count">0 / 4</span>
-            </div>
-            <!-- Expand → maximize the chat. Hidden while maximized. -->
-            <button class="cw-expand-btn" id="cw-expand-btn" type="button" aria-label="Open chat full-screen" title="Open full-screen">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>
-              </svg>
-            </button>
-            <!-- Minimize → return chat to inline. Shown ONLY while maximized. -->
-            <button class="cw-minimize-btn" id="cw-minimize-btn" type="button" aria-label="Minimize chat" title="Minimize">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <line x1="18" y1="6" x2="6" y2="18"/>
-                <line x1="6" y1="6" x2="18" y2="18"/>
-              </svg>
-              <span class="cw-minimize-label" aria-hidden="true">Minimize</span>
-            </button>
-          </div>
-        </div>
-        <!-- €9 CTA pill only appears when chat is maximized so users
-             can convert without needing to minimize + scroll first. -->
-        <div class="cw-max-cta" role="complementary">
-          <span class="cw-max-cta-text">Start the 72H Power Reset <strong>|  €9</strong></span>
-          <a class="cw-max-cta-btn" href="https://masteryourpath.thrivecart.com/power-reset-ads?utm_source=try_lp&utm_medium=cta&utm_campaign=try_preview&utm_content=maximized_chat_top" target="_blank" rel="noopener">Get it →</a>
-        </div>
-        <div class="cw-body" id="cw-body">
-          <!-- Populated by JS: greeting + chips, then real conversation -->
-        </div>
-        <div class="cw-input-bar" id="cw-input-bar">
-          <textarea class="cw-input" id="cw-input" placeholder="Pick a doorway above to begin ↑" rows="1" disabled></textarea>
-          <button class="cw-send" id="cw-send" type="button" disabled>Send</button>
-        </div>
-      </div>
-    </div>
-    <!-- Backdrop that dims the LP when the chat is maximized.
-         Fixed to viewport so it covers everything behind. Clicking
-         it also minimizes (matches modal convention). -->
-    <div class="cw-backdrop" id="cw-backdrop" aria-hidden="true"></div>
-
-  </div>
-</section>
+<!-- FREE PREVIEW SECTION REMOVED 11 Dec 2026 (Pastel review).
+     The whole free trial run lived here: the "3-minute breakthrough"
+     headline, the "PICK YOUR DOORWAY" cards and the chat widget.
+     The page now sells the 9 EUR Power Reset from the hero down, so the
+     preview no longer had a place. The "AS MENTIONED IN" logos above
+     and the "You already know the pattern" gap section below both stay.
+     The chat-widget CSS and JS further down are now unused. They are
+     left in place for now rather than ripped out in the same pass. -->
 
 <!-- Reset breakdown + floating testimonials section removed per Geo
      2026-07-23 (feedback round 2). The pre-hero + upcoming VSL /
@@ -3942,7 +3966,7 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
   <div class="lp-container reveal" style="text-align: center;">
     <p class="lp-eyebrow">Already in motion</p>
     <h2 class="lp-h2">People are already moving through real shifts in The Power Reset.</h2>
-    <div class="testimonials-grid" style="margin-top: 44px;">
+    <div class="testimonials-grid testimonials-grid--four" style="margin-top: 44px;">
       <div class="quote-card lift reveal">
         <img class="quote-avatar" src="https://raw.githubusercontent.com/shimritnativ/the-freedom-intelligence-field/main/testimonial-pics/Anne.jpg" alt="Anna B." loading="lazy" />
         <p class="quote-body">"What an amazing experience so far! It is very, <strong>scary, accurate and thus powerful.</strong> Also I like the format for the different days, <strong>made me reflect deeper</strong> during the days. Love it!"</p>
@@ -3957,6 +3981,13 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
         <img class="quote-avatar" src="https://raw.githubusercontent.com/shimritnativ/the-freedom-intelligence-field/main/testimonial-pics/Lisa.png" alt="Lisa" loading="lazy" />
         <p class="quote-body">"I was sceptical but excited about using AI. I'm just starting but <strong>so surprised about the positive experience I had.</strong> Looking forward to my next experience with The Field!"</p>
         <div class="quote-name">Lisa</div>
+      </div>
+      <!-- Fourth card added 11 Dec 2026 (Pastel review), carried over
+           from the old Power Reset page. -->
+      <div class="quote-card lift reveal">
+        <img class="quote-avatar" src="https://raw.githubusercontent.com/shimritnativ/the-freedom-intelligence-field/main/testimonial-pics/Antonella.jpg" alt="Antonella" loading="lazy" />
+        <p class="quote-body">"I am very concentrated... I find myself talking or thinking in English. <strong>My capability to stop myself soon as the loop arrives, to see better and choose from the real me, has increased...</strong> and I feel proud of my last days"</p>
+        <div class="quote-name">Antonella</div>
       </div>
     </div>
   </div>
@@ -4078,7 +4109,7 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     <p class="lp-eyebrow">A 3-day guided process</p>
     <h2 class="lp-h2">Three days. One reset.</h2>
     <p class="lp-lead">
-      Bring one area of your life into the process and let it guide you from stress and depletion back into power. The free preview shows you the doorway. The Power Reset is the Break-through.
+      Bring one area of your life into the process and let it guide you from stress and depletion back into power. You'll leave with one grounded action to move from.
     </p>
     <div class="steps-grid">
       <div class="step lift reveal">
@@ -4156,6 +4187,60 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
   </div>
 </section>
 
+<!-- ═══════════════════════════════════════════════════════════════
+     WHO THIS IS FOR + WHY 72 HOURS
+     Both carried over from the old Power Reset page, added
+     11 Dec 2026 (Pastel review, pin #10). Copy is verbatim.
+     ═══════════════════════════════════════════════════════════════ -->
+<section class="lp-section">
+  <div class="lp-container reveal">
+    <p class="lp-eyebrow" style="text-align:center;">Who this is for</p>
+    <h2 class="lp-h2" style="text-align:center; margin-bottom: 44px;">Is this your next step?</h2>
+    <div class="fit-grid">
+      <div class="fit-col">
+        <p class="fit-col-title">This is for you if:</p>
+        <ul class="fit-list">
+          <li><span class="fit-mark" aria-hidden="true">&#9989;</span>You already understand your patterns, but keep repeating them.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#9989;</span>You've invested in your growth and still feel the gap between knowing and doing.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#9989;</span>You can see where something needs to change, but haven't acted on it.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#9989;</span>You're at the point where continuing to circle it is no longer acceptable.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#9989;</span>You're ready to be direct with yourself and follow through.</li>
+        </ul>
+      </div>
+      <div class="fit-col fit-col--not">
+        <p class="fit-col-title">This is not for you if:</p>
+        <ul class="fit-list">
+          <li><span class="fit-mark" aria-hidden="true">&#10060;</span>You want another course to consume.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#10060;</span>You want to keep analyzing without changing your behavior.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#10060;</span>You want the AI to tell you what to do instead of helping you return to your own direction.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#10060;</span>You are not willing to take one grounded action in your real life.</li>
+          <li><span class="fit-mark" aria-hidden="true">&#10060;</span>You want change to stay theoretical.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="lp-section lp-section--warm">
+  <div class="lp-container narrow reveal" style="text-align:center;">
+    <p class="lp-eyebrow">Why 72 hours</p>
+    <h2 class="lp-h2">It begins with one clean interruption.</h2>
+    <p class="lp-lead">
+      Because the shift does not need to begin with weeks of analysis.<br/>
+      It begins with one clean interruption.
+    </p>
+    <ul class="why-list">
+      <li><strong>Day 1</strong> resets the state</li>
+      <li><strong>Day 2</strong> aligns decision &amp; action</li>
+      <li><strong>Day 3</strong> calibrates the frequency</li>
+    </ul>
+    <p class="lp-lead" style="margin-top: 28px;">
+      The 72-hour window is short enough to keep the pattern from turning into another project, and contained enough to help you move before the old loop re-establishes itself.
+    </p>
+  </div>
+</section>
+
+
 <!-- Video testimonials — two vertical Wistia clips from real members
      (Carmen, Gabrielle). Placed between the "Three days. One reset."
      breakdown and the "Meet Shimrit" section. Dark background (same
@@ -4226,6 +4311,26 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
           <p>The Field is not a generic AI tool. It is built from Shimrit Nativ's body of work in self-mastery, energy, embodiment, identity, leadership and human transformation, designed to guide you through a real process.</p>
           <p>She is a transformational mentor, teacher, author, and creator of the Human Instrument®️ Mastery Method, a structured system for mastering the inner mechanics that shape human behavior, perception, and reality.</p>
           <p>Her work is taught and applied by coaches and practitioners worldwide, supporting individuals and leaders in creating freedom, coherence, and sustainable success.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Testimonial row under the bio, carried over from the old
+         Power Reset page. Added 11 Dec 2026 (Pastel review, pin #6). -->
+    <div class="bio-testis reveal">
+      <h3 class="bio-testis-title">Real Tools. Real Shifts. Real Movement.</h3>
+      <div class="testimonials-grid">
+        <div class="quote-card lift">
+          <p class="quote-body">"The biggest shift was learning how to recognize the automatic responses I had to certain situations, and <strong>having the tools to break the pattern.</strong> The more you do it, the easier it becomes."</p>
+          <div class="quote-name">Anita</div>
+        </div>
+        <div class="quote-card lift">
+          <p class="quote-body">"I got the tools to shift it, and <strong>I never had that before in my whole life.</strong> Now when there is a tough situation, I can shift it faster and faster."</p>
+          <div class="quote-name">Gunilla</div>
+        </div>
+        <div class="quote-card lift">
+          <p class="quote-body">"I was knowing these things before I started, but now I'm doing it. It's a big difference... <strong>My patterns start to not have their grip on me.</strong>"</p>
+          <div class="quote-name">Jessica</div>
         </div>
       </div>
     </div>
@@ -4344,6 +4449,10 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
           <span class="value-now-label">Today</span>
           <span class="value-now-price">€9</span>
         </div>
+        <!-- Total-value line added 11 Dec 2026 (Pastel review, pin #7).
+             The old Power Reset page had one, but its number was wrong
+             (€1,424). This is €1,267 core + €498 bonuses. -->
+        <p class="value-total-line">Plus €498 in instant bonuses. Total value: €1,765.</p>
       </div>
     </div>
 
@@ -4560,16 +4669,9 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     <p class="lp-eyebrow" style="text-align:center;">Questions, answered</p>
     <h2 class="lp-h2" style="text-align:center;">A few things you might be wondering.</h2>
     <div class="faq-list">
-      <div class="faq-item">
-        <button class="faq-q" type="button">Is the free preview really free?</button>
-        <div class="faq-a">Yes. One conversation, four exchanges, no card required. One preview per person, because we hold it as a real invitation, not a lead-gen game.</div>
-      </div>
-
-      <div class="faq-item">
-        <button class="faq-q" type="button">What happens after the preview?</button>
-        <div class="faq-a">If it lands, the next step is the 72-Hour Power Reset for €9. Four full days inside the Field with a real human group, guided through State Reset, Decision &amp; Action, and Power Calibration, plus a bonus masterclass day. If it does not land, you keep what you saw and go on with your day. Nothing recurring.</div>
-      </div>
-
+      <!-- Two FAQs removed 11 Dec 2026 (Pastel review, pin #12):
+           "Is the free preview really free?" and "What happens
+           after the preview?". There is no free preview anymore. -->
       <div class="faq-item">
         <button class="faq-q" type="button">When do I get access?</button>
         <div class="faq-a">You get access right after joining.</div>
@@ -4654,25 +4756,24 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     <div class="final-cta-card">
       <p class="lp-eyebrow">Three days to interrupt the old loop</p>
       <h2 class="h-final">Ready to step inside?</h2>
-      <p class="p-final">Take the free preview at the top of this page. Then decide if the full Reset is your next step.</p>
+      <p class="p-final">You don't need to prepare, solve your whole life, or know exactly what is holding you back. Bring one active loop, decision, or pattern and let the 72-hour process guide you from there.</p>
+      <p style="font-size: 13.5px; color: var(--text-dim); margin: 0 0 22px; max-width: 46ch; margin-left: auto; margin-right: auto;">If one repeated pattern, avoided decision, delayed action, or abandoned direction is costing you more than €9, this is the cleanest yes.</p>
       <a href="https://masteryourpath.thrivecart.com/power-reset-ads?utm_source=try_lp&utm_medium=cta&utm_campaign=try_preview&utm_content=final_cta_button" target="_blank" rel="noopener" class="final-cta-btn">Start the 72H Power Reset<span class="cta-price">€9</span></a>
-      <p style="font-size: 12.5px; color: var(--text-dim); margin-top: 24px;">
-        Want to try it for free first? <a href="#free-preview" style="color: var(--text); border-bottom: 1px solid var(--gold); font-weight: 500;">Start the Free Preview →</a>
-      </p>
     </div>
   </div>
 </section>
 
-<!-- Floating shortcut pill — invisible above the fold, fades in once
-     the user has scrolled past the chat widget. Points people back to
-     the free preview since the ad + top-of-page invitation is "try
-     it free" (changed 2026-07-27 per Geo — Reset CTAs live inline
-     throughout the page instead). -->
+<!-- Floating shortcut pill: invisible above the fold, fades in once
+     the user has scrolled down. It used to point back at the free
+     preview; since that section went (Pastel review, 11 Dec 2026)
+     it goes straight to the Power Reset checkout, the same link as
+     every "Start the 72H Power Reset €9" button on the page. -->
 <a class="float-cta" id="float-cta"
-   href="#free-preview"
-   aria-label="Try the free preview">
+   href="https://masteryourpath.thrivecart.com/power-reset-ads?utm_source=try_lp&amp;utm_medium=cta&amp;utm_campaign=try_preview&amp;utm_content=sticky_pill"
+   target="_blank" rel="noopener"
+   aria-label="Start the Reset for €9">
   <span class="float-cta-dot" aria-hidden="true"></span>
-  Try it for free
+  Start the Reset · €9
 </a>
 
 <footer class="lp-footer">
@@ -5462,7 +5563,11 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
   // cheap + doesn't fight the rest of the page's animations.
   function initFloatCta() {
     const cta = document.getElementById("float-cta");
-    const anchor = document.getElementById("chat-widget");
+    // Was anchored to the chat widget until the free preview was
+    // removed 11 Dec 2026 (Pastel review). Now it keys off the hero,
+    // so the pill fades in once the top of the page scrolls away.
+    const anchor = document.getElementById("chat-widget")
+                || document.querySelector(".pre-hero");
     if (!cta || !anchor) return;
     const io = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
@@ -5512,7 +5617,6 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
 
   document.addEventListener("DOMContentLoaded", () => {
     seedParticles();
-    renderGreetingAndChips();
     initReveals();
     initFaq();
     initConstellation();
@@ -5520,6 +5624,14 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
     initConstellationAutoCycle();
     initFloatCta();
     initPreHeroVideo();
+
+    // The free preview chat was removed 11 Dec 2026 (Pastel review).
+    // Everything below binds to markup that no longer exists, so bail
+    // out here. Without this guard $("cw-send") throws and takes the
+    // rest of the boot sequence down with it.
+    if (!document.getElementById("chat-widget")) return;
+
+    renderGreetingAndChips();
 
     const input = $("cw-input");
     if (input) {
@@ -5813,12 +5925,12 @@ src="https://www.facebook.com/tr?id=1084277818620919&ev=PageView&noscript=1"/></
       } catch (_) {}
     });
 
-    // Free preview CTAs — three distinct positions on the page.
-    // Also delegated so any future dynamically-added #free-preview
-    // anchor is tracked without needing to re-run attach().
-    //   • #float-cta                    → floating_pill  (sticky bottom)
-    //   • .pre-hero-cta                 → pre_hero_button (top, next to video)
-    //   • any other a[href="#free-preview"] → bottom_link  (final CTA small-print)
+    // Free preview CTAs. Dead since 11 Dec 2026 (Pastel review): the
+    // hero button and the sticky pill now point at the ThriveCart
+    // checkout, so they are tracked by the handler above as
+    // try_cta_click (labels hero_top and sticky_pill) and no
+    // a[href="#free-preview"] is left on the page. Kept in case the
+    // preview ever comes back.
     document.addEventListener("click", function (e) {
       var a = e.target && e.target.closest ? e.target.closest('a[href="#free-preview"]') : null;
       if (!a) return;
