@@ -40,7 +40,7 @@ Three product tiers, all under one codebase:
 - **AI:** Anthropic Claude (Sonnet 4.6 currently) for chat; OpenAI Whisper for transcription; OpenAI gpt-image-1 for generated images.
 - **Frontend:** vanilla HTML/CSS/JS. NO React, NO build step. `app.html` at the REPO ROOT is the main app; `admin.html` is the roster. There is no `public/` folder in the repo. Vercel's output directory rule is "`public` if it exists, or `.`", so in this repo everything is served from the root and `vercel.json` rewrites point at root paths.
 - **Serverless functions:** Vercel Node functions under `api/`.
-- **Payments:** ThriveCart → Zapier → `/api/admin/manual-purchase` (currently). Direct `/api/webhooks/thrivecart` endpoint exists but not yet cut over (see Outstanding Work item 6).
+- **Payments:** EUR via ThriveCart → Zapier → `/api/admin/manual-purchase` (currently); direct `/api/webhooks/thrivecart` endpoint exists but not yet cut over (see Outstanding Work item 6). USD via Stripe payment link → `/api/webhooks/stripe`, which records the sale AND grants the tier itself (Kajabi is not in the Stripe path).
 - **Membership platform:** Kajabi (grants entitlements via `/api/webhooks/kajabi`).
 - **External services:** PDFShift (PDF export), OpenAI (Whisper + image gen), Anthropic (chat), Vercel Cron (auto-reconcile every 10 min), Meta Pixel (Lead + Purchase events).
 
@@ -50,7 +50,7 @@ Three product tiers, all under one codebase:
 api/                       Vercel serverless functions
   admin/                   Admin dashboard endpoints (metrics, ads-metrics, manual-purchase, auto-reconcile, etc.)
   auth/                    Email-code login (request-code, verify-code)
-  webhooks/                Inbound: kajabi.js, thrivecart.js
+  webhooks/                Inbound: kajabi.js, thrivecart.js, stripe.js
   unlimited/               Unlimited chat + session endpoints
   chat.js                  Reset chat (preview/workshop tier)
   transcribe.js            Whisper transcription
@@ -191,6 +191,28 @@ Geo herself writes casual, lowercase, with occasional "lol" and "amazing". When 
 - **Organic funnel:** LP `go.shimritnativ.com/the-power-reset` → checkout `masteryourpath.thrivecart.com/the-power-reset` → product label "The Power Reset"
 - Meta paid campaigns filter by name via `META_ADS_CAMPAIGN_INCLUDE` env var.
 
+### Stripe (USD Power Reset)
+
+Added 2026-12-16. Separate from the ThriveCart flow and much shorter:
+
+1. Buyer pays on the Stripe payment link (`buy.stripe.com/...`).
+2. Stripe POSTs `checkout.session.completed` to `/api/webhooks/stripe`.
+3. That endpoint records the purchase AND calls `grantEntitlement()` directly.
+
+**Why it grants and ThriveCart does not.** The ThriveCart webhook only records revenue, because Kajabi fires in parallel and flips `users.tier`. Nothing fires Kajabi for a Stripe sale, so the Stripe endpoint has to do the granting itself or the buyer pays and gets nothing.
+
+**Signature verification** is done by hand with `node:crypto` (HMAC-SHA256 over `${timestamp}.${rawBody}`, timing-safe, 5-minute replay tolerance). No `stripe` npm package, so `package.json` stays at two dependencies. This requires `export const config = { api: { bodyParser: false } }`: Vercel's JSON parser rewrites the bytes and breaks the HMAC. **Do not remove that config block.**
+
+**Rows look like ThriveCart rows on purpose.** `event_type` is `order.success` / `order.refund` and the Stripe session id goes in `thrivecart_id` (the de-facto external-order-id column), so every existing revenue query picks Stripe sales up with no changes. Separate them with `raw_payload->>'provider' = 'stripe'`.
+
+**Currency caveat:** `amount_cents` has always been EUR. Stripe sells in USD into the same column, so `SUM(amount_cents)` now mixes currencies. The `currency` column records which is which but no dashboard splits on it yet. Any total including Stripe rows is approximate until one does.
+
+**Stripe buyers are not in Kajabi.** They can log in to The Field (email-code login checks `kajabi_entitled`, which `grantEntitlement` sets) but they are not in the Kajabi portal and get none of its email automation. Add them by hand or build a Kajabi API call if that becomes a problem.
+
+**Refunds** are recorded as a negative `order.refund` row and deliberately do NOT revoke access, matching the ThriveCart side. Revoke by hand in Neon if needed.
+
+**Adding a second Stripe product:** set `field_tier` metadata on that payment link, or its buyers silently get `preview`.
+
 ### Webhook drops are real
 ThriveCart silently drops webhooks for some sales. Confirmed 5+ cases through 2026-06-24 (Antonella, Alexandra, Anne Bork, Sofie, Kaija). Recovery layer: `api/admin/auto-reconcile.js` runs every 10 min via Vercel cron. Scans reliable Kajabi activation webhooks in the last 24h, finds emails with no matching purchase row, inserts a placeholder with `raw_payload.needs_verification = true` and default amounts from `inferDefaults()`. Refresh button passes `?force=1` to skip the 5-min grace window. When a placeholder amount is wrong, correct it with a targeted UPDATE in Neon: there is no roster edit form for amounts in `admin.html`, and `/api/admin/manual-purchase` is `ON CONFLICT DO NOTHING`, so re-submitting an existing invoice reports `already_existed` and changes nothing. For a sale auto-reconcile missed entirely, use the **Log a missing sale** panel at the bottom of the Revenue tab.
 
@@ -318,6 +340,9 @@ Always verify with SELECTs before running. Also update the ThriveCart subscripti
 - `PDFSHIFT_API_KEY`: PDF export (fallback: browser print dialog)
 - `KAJABI_WEBHOOK_SECRET`: Kajabi inbound
 - `THRIVECART_WEBHOOK_SECRET`: ThriveCart inbound (once cut over)
+- `STRIPE_WEBHOOK_SECRET`: Stripe inbound signing secret (`whsec_...`). Required, the endpoint 500s without it so Stripe retries rather than dropping sales.
+- `STRIPE_DEFAULT_TIER`: optional, `preview` (default) or `full`. Which tier a Stripe sale grants when the session carries no `field_tier` metadata.
+- `STRIPE_PRODUCT_NAME`: optional, label stored on the purchase row. Default `The Power Reset`.
 - `ADMIN_TOKEN`: admin endpoint auth
 - `ALLOWED_ORIGINS`: CORS allowlist
 - `META_ADS_CAMPAIGN_INCLUDE`: Meta campaign name filter (ads funnel only)
