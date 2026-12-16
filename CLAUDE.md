@@ -307,7 +307,8 @@ Always verify with SELECTs before running. Also update the ThriveCart subscripti
 ### Marketing LPs
 - Ads LP: `https://go.shimritnativ.com/the-power-reset-ads`
 - Organic LP: `https://go.shimritnativ.com/the-power-reset`
-- Power Reset LP (ours): `https://thefieldai.app/power-reset`, also served at `hello.thefieldai.app/power-reset`. Renamed from `/try` on 2026-12-16; `/try` and `/try.html` 308-redirect to it. File is `power-reset.html`.
+- Power Reset LP (ours): `https://www.thefieldai.app/power-reset`. Renamed from `/try` on 2026-12-16. File is `power-reset.html`. One canonical URL by design: `/try`, `/try.html` and `hello.thefieldai.app/power-reset` all 308 to it, and the apex redirects to `www` at the Vercel domain level, so always link the `www` form to avoid a second hop.
+- Power Reset terms of purchase: `https://www.thefieldai.app/terms/power-reset` (file `terms-power-reset.html`). Product-specific, supplements `/terms`. This is the URL to give a checkout provider as the terms link.
 - Booking: `https://api.leadconnectorhq.com/widget/bookings/connectcall-masteryourpath`
 - The Freedom Mastermind (application): `https://api.leadconnectorhq.com/widget/bookings/masteryourpath/book`
 

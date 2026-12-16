@@ -108,12 +108,12 @@
   "redirects": [
     {
       "source": "/try",
-      "destination": "https://thefieldai.app/power-reset",
+      "destination": "https://www.thefieldai.app/power-reset",
       "permanent": true
     },
     {
       "source": "/try.html",
-      "destination": "https://thefieldai.app/power-reset",
+      "destination": "https://www.thefieldai.app/power-reset",
       "permanent": true
     },
     {
@@ -124,7 +124,7 @@
           "value": "hello.thefieldai.app"
         }
       ],
-      "destination": "https://thefieldai.app/power-reset",
+      "destination": "https://www.thefieldai.app/power-reset",
       "permanent": true
     },
     {
