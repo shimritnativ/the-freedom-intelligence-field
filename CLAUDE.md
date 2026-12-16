@@ -235,8 +235,8 @@ Also required: `api/admin/metrics.js` must `SELECT u.utm_medium` or the frontend
 
 ---
 
-## /try LP nurture: already exists
-Do not propose "build a 5-day activation email sequence" as new work. Geo already has post-form nurture in GHL for /try LP form-completers who did not purchase. Confirmed 2026-08-12. If proposing a specific gap (subject line test, new step), name that gap directly.
+## Power Reset LP (formerly /try) nurture: already exists
+Do not propose "build a 5-day activation email sequence" as new work. Geo already has post-form nurture in GHL for form-completers who did not purchase. Confirmed 2026-08-12. If proposing a specific gap (subject line test, new step), name that gap directly.
 
 ---
 
@@ -307,7 +307,7 @@ Always verify with SELECTs before running. Also update the ThriveCart subscripti
 ### Marketing LPs
 - Ads LP: `https://go.shimritnativ.com/the-power-reset-ads`
 - Organic LP: `https://go.shimritnativ.com/the-power-reset`
-- /try LP: `https://hello.thefieldai.app/try`
+- Power Reset LP (ours): `https://thefieldai.app/power-reset`, also served at `hello.thefieldai.app/power-reset`. Renamed from `/try` on 2026-12-16; `/try` and `/try.html` 308-redirect to it. File is `power-reset.html`.
 - Booking: `https://api.leadconnectorhq.com/widget/bookings/connectcall-masteryourpath`
 - The Freedom Mastermind (application): `https://api.leadconnectorhq.com/widget/bookings/masteryourpath/book`
 

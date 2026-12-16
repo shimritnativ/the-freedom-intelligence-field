@@ -2,7 +2,7 @@
 # (the marketing page) and thefieldai.app (the member app).
 #
 # Nothing is blocked here on purpose. The pages that should stay out of
-# Google carry a noindex meta tag instead: /try and the app's sign-in
+# Google carry a noindex meta tag instead: /power-reset and the app's sign-in
 # screen. Blocking them here as well would be the classic mistake, since
 # a page Google cannot crawl is a page where it never sees the noindex,
 # and anything already in the index can sit there for good.

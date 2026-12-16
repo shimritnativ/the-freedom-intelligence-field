@@ -798,10 +798,17 @@ async function loadPerAdBreakdown(from, to) {
     // Ads-LP URL pattern. Used to isolate untagged (pre-per-ad-tracking)
     // clicks to the ads landing page so they can be shown as their own
     // "untagged (pre-tracking)" bucket in the table. Includes both the
-    // reset LP (/the-power-reset-ads) and the try LP (/try) since both
-    // receive paid traffic. Extended 2026-07-28 to include try LP.
+    // reset LP (/the-power-reset-ads) and our own LP since both receive
+    // paid traffic. Extended 2026-07-28 to include the try LP.
+    //
+    // 2026-12-16: the try LP was renamed to /power-reset. TRY_URL_PATTERN
+    // stays so historical rows keep matching; RESET_LP_URL_PATTERN picks
+    // up the new URL. The host is spelled out on purpose: a bare
+    // '%/power-reset%' would also swallow the GoHighLevel organic LP at
+    // go.shimritnativ.com/the-power-reset, which is NOT paid traffic.
     const ADS_URL_PATTERN = '%/the-power-reset-ads%';
     const TRY_URL_PATTERN = '%/try%';
+    const RESET_LP_URL_PATTERN = '%thefieldai.app/power-reset%';
     const { rows } = await sql`
       WITH visits_by_ad AS (
         SELECT
@@ -865,7 +872,7 @@ async function loadPerAdBreakdown(from, to) {
         WHERE created_at >= ${from}::date
           AND created_at < (${to}::date + INTERVAL '1 day')
           AND (utm_content IS NULL OR utm_content = '')
-          AND (page_url LIKE ${ADS_URL_PATTERN} OR page_url LIKE ${TRY_URL_PATTERN})
+          AND (page_url LIKE ${ADS_URL_PATTERN} OR page_url LIKE ${TRY_URL_PATTERN} OR page_url LIKE ${RESET_LP_URL_PATTERN})
         HAVING
           COUNT(*) FILTER (WHERE event_type IN ('page_view', 'try_page_view')) > 0
           OR COUNT(DISTINCT session_id) FILTER (

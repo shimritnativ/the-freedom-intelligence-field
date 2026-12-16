@@ -59,8 +59,8 @@
       "destination": "/Carmen_Outreach.html"
     },
     {
-      "source": "/try",
-      "destination": "/try.html"
+      "source": "/power-reset",
+      "destination": "/power-reset.html"
     },
     {
       "source": "/orientation-call",
@@ -69,6 +69,10 @@
     {
       "source": "/terms",
       "destination": "/terms.html"
+    },
+    {
+      "source": "/terms/power-reset",
+      "destination": "/terms-power-reset.html"
     },
     {
       "source": "/privacy",
@@ -102,6 +106,27 @@
     }
   ],
   "redirects": [
+    {
+      "source": "/try",
+      "destination": "https://thefieldai.app/power-reset",
+      "permanent": true
+    },
+    {
+      "source": "/try.html",
+      "destination": "https://thefieldai.app/power-reset",
+      "permanent": true
+    },
+    {
+      "source": "/power-reset",
+      "has": [
+        {
+          "type": "host",
+          "value": "hello.thefieldai.app"
+        }
+      ],
+      "destination": "https://thefieldai.app/power-reset",
+      "permanent": true
+    },
     {
       "source": "/",
       "has": [
@@ -138,7 +163,7 @@
   ],
   "headers": [
     {
-      "source": "/(app|admin|demo|embed|launch-tracker|the-field-website|reset|try|orientation-call|backend-runbook)\\.html",
+      "source": "/(app|admin|demo|embed|launch-tracker|the-field-website|reset|power-reset|orientation-call|backend-runbook)\\.html",
       "headers": [
         {
           "key": "Cache-Control",
