@@ -79,6 +79,10 @@
       "destination": "/privacy.html"
     },
     {
+      "source": "/impressum",
+      "destination": "/impressum.html"
+    },
+    {
       "source": "/terms-preview",
       "destination": "/terms-preview.html"
     }
