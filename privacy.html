@@ -313,7 +313,7 @@
   <p>If you would prefer not to share sensitive information at all, you are free to keep your conversations at a more general level. You are always in control of what you write.</p>
 
   <h2>4. Third-party processors — who else touches your data</h2>
-  <p>We use a small number of trusted third-party services to run The Field and the Certified Coaches Portal. Each of them is a "data processor" under GDPR — they process your data on our behalf, according to a signed data processing agreement, and they are not allowed to use your data for their own purposes.</p>
+  <p>We use a small number of trusted third-party services to run The Field and the Certified Coaches Portal. Each of them is a "data processor" under GDPR: they process your data on our behalf under a data processing agreement that forms part of our contract with them, and they are not allowed to use your data for their own purposes. These agreements are incorporated into each provider’s terms rather than negotiated and signed separately, which is the standard arrangement for services of this kind.</p>
 
   <table class="doc-table">
     <thead>
@@ -367,7 +367,7 @@
     </tbody>
   </table>
 
-  <p>We do <strong>not</strong> use your conversations to train third-party AI models. Anthropic does not use API traffic to train its models under our commercial arrangement.</p>
+  <p>We do <strong>not</strong> use your conversations to train third-party AI models. Anthropic’s Commercial Terms, which govern our use of their API, state that Anthropic may not train models on customer content. Anthropic also deletes API inputs and outputs from its own systems within 30 days of receipt, except where content is flagged under its Usage Policy or where the law requires otherwise.</p>
 
   <h2>5. International transfers</h2>
   <p>Some of the providers listed above are based in the United States or process data outside the EU/EEA. Where personal data is transferred outside the EU/EEA, we rely on:</p>
@@ -437,7 +437,10 @@
   <p>Aggregated, anonymised patterns across many conversations may be used to improve The Field's guided processes. We take care to strip identifying information before doing this.</p>
 
   <h2>13. The Certified Coaches Portal</h2>
-  <p>Certified and in-training Human Instrument&reg; coaches are given access to a separate application, the Certified Coaches Portal. It runs on the same infrastructure as The Field and uses the same processors: <strong>Vercel</strong> for hosting, <strong>Neon</strong> for the database, and <strong>Anthropic</strong> for the AI. Everything in sections 4, 5 and 10 above applies to it.</p>
+  <p>Certified and in-training Human Instrument&reg; coaches are given access to a separate application, the Certified Coaches Portal. It uses the same processors as The Field: <strong>Vercel</strong> for hosting, <strong>Neon</strong> for the database, and <strong>Anthropic</strong> for the AI. Everything in sections 4, 5 and 10 above applies to it, with one difference we would rather state plainly than leave you to assume.</p>
+  <p>The portal's database is a <strong>separate Neon project</strong> from The Field's, and like The Field's it is hosted in <strong>Frankfurt, Germany</strong> (AWS Europe Central 1). Portal data and Field data are never stored in the same database, and neither database leaves the EU. The portal's serverless functions also run in Frankfurt.</p>
+  <p>This does not mean every part of the portal operates inside the EU. When a coach runs a practice call, the conversation is sent to <strong>Anthropic's API, which processes it in the United States</strong> under the Standard Contractual Clauses described in section 5, exactly as The Field's conversations are. What is stored stays in Frankfurt. What is processed by the AI crosses the Atlantic and comes back.</p>
+  <p>That database keeps a <strong>one-day</strong> point-in-time restore window, and we keep no separate backups or snapshots of it. So when something is deleted from the portal it stops being recoverable twenty-four hours later.</p>
 
   <h3>13.1 The AI Sales Practice Tool</h3>
   <p>The portal contains one AI tool: a sales practice partner. It plays an invented prospective client so a coach can rehearse a sales conversation, and afterwards it writes feedback on how the coach handled the call. The people it plays are written characters. They are not real, and they are not based on anyone.</p>
