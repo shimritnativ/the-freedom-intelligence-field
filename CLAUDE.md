@@ -213,6 +213,20 @@ Added 2026-12-16. Separate from the ThriveCart flow and much shorter:
 
 **Adding a second Stripe product:** set `field_tier` metadata on that payment link, or its buyers silently get `preview`.
 
+#### The API checkout at `/buy/power-reset` (added 2026-12-18)
+
+`api/checkout/power-reset.js` creates a Checkout Session and 303-redirects to it. Share `/buy/power-reset`, never a raw session URL: sessions expire after 24h, the route does not.
+
+**Why it exists.** Shimrit wants the VAT line visible on every checkout including outside the EU. A Payment Link cannot do that: Payment Links only support Stripe Tax, which correctly returns zero for a US buyer because a German business owes no EU VAT on a digital sale to a US consumer. The only mechanism that shows a fixed VAT line regardless of location is a manual tax rate passed as `line_items[0][tax_rates]` on an API-created session, and Payment Links have no such parameter. Geo asked for this on 2026-12-18 after being shown that the 19% charged to a non-EU buyer is not remittable anywhere. **Worth Shimrit's Steuerberater confirming.** If they say no, delete the file and the `/buy/power-reset` rewrite and go back to the payment link.
+
+**EU buyers are deliberately not on the fixed rate.** Manual tax rates and Stripe Tax are mutually exclusive on one session, so a flat German 19% everywhere would under-collect in the EU (Portugal 23%, NL 21%, FR 20%). That shortfall is a real liability nobody asked for. The endpoint therefore splits on the `x-vercel-ip-country` edge header: EU gets Stripe Tax under the Union OSS registration, everyone else gets the fixed 19%. The split happens before the buyer types an address, so it is a geo guess, not a billing-address decision.
+
+**Union OSS registration** was added to Stripe Tax on 2026-12-18 under VAT number DE340099357, alongside the existing German domestic registration. Before it, every non-German EU buyer paid zero VAT.
+
+**Not done on purpose:** Stripe offered to switch 63 live subscriptions (29 EU) to collect tax automatically. That changes what existing subscribers are billed, so it was skipped and is still pending a decision.
+
+**The UK is uncovered.** OSS is EU only, so a UK buyer takes the non-EU branch and gets the fixed 19%.
+
 ### Webhook drops are real
 ThriveCart silently drops webhooks for some sales. Confirmed 5+ cases through 2026-06-24 (Antonella, Alexandra, Anne Bork, Sofie, Kaija). Recovery layer: `api/admin/auto-reconcile.js` runs every 10 min via Vercel cron. Scans reliable Kajabi activation webhooks in the last 24h, finds emails with no matching purchase row, inserts a placeholder with `raw_payload.needs_verification = true` and default amounts from `inferDefaults()`. Refresh button passes `?force=1` to skip the 5-min grace window. When a placeholder amount is wrong, correct it with a targeted UPDATE in Neon: there is no roster edit form for amounts in `admin.html`, and `/api/admin/manual-purchase` is `ON CONFLICT DO NOTHING`, so re-submitting an existing invoice reports `already_existed` and changes nothing. For a sale auto-reconcile missed entirely, use the **Log a missing sale** panel at the bottom of the Revenue tab.
 
@@ -341,6 +355,7 @@ Always verify with SELECTs before running. Also update the ThriveCart subscripti
 - `KAJABI_WEBHOOK_SECRET`: Kajabi inbound
 - `THRIVECART_WEBHOOK_SECRET`: ThriveCart inbound (once cut over)
 - `STRIPE_WEBHOOK_SECRET`: Stripe inbound signing secret (`whsec_...`). Required, the endpoint 500s without it so Stripe retries rather than dropping sales.
+- `STRIPE_SECRET_KEY`: Stripe secret key (`sk_live_...`). Required by `api/checkout/power-reset.js`; that endpoint 500s without it rather than quietly charging the wrong tax. Set it in the Vercel dashboard, never the terminal.
 - `STRIPE_DEFAULT_TIER`: optional, `preview` (default) or `full`. Which tier a Stripe sale grants when the session carries no `field_tier` metadata.
 - `STRIPE_PRODUCT_NAME`: optional, label stored on the purchase row. Default `The Power Reset`.
 - `ADMIN_TOKEN`: admin endpoint auth

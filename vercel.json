@@ -63,6 +63,10 @@
       "destination": "/power-reset.html"
     },
     {
+      "source": "/buy/power-reset",
+      "destination": "/api/checkout/power-reset"
+    },
+    {
       "source": "/orientation-call",
       "destination": "/orientation-call.html"
     },
